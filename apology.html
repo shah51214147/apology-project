@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Apology</title>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f0f8ff; /* Light Blue Background */
+            text-align: center;
+        }
+        .message-box {
+            background-color: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+        #apologyText {
+            font-size: 2em;
+            color: #d9534f; /* Red/Maroon Color */
+            margin-bottom: 20px;
+            display: none; /* Initial state: Hidden */
+        }
+        #clickButton {
+            padding: 15px 30px;
+            font-size: 1.2em;
+            background-color: #5cb85c; /* Green Button */
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        #clickButton:hover {
+            background-color: #4cae4c;
+        }
+    </style>
+</head>
+<body>
+    <div class="message-box">
+        <h1>For You</h1>
+        <p>Please click the button below to see the message.</p>
+        
+        <h2 id="apologyText">I'm so sorry, [MOMNA]!</h2> 
+        
+        <button id="clickButton" onclick="showApologyAndRedirect()">Click Here</button>
+    </div>
+
+    <script>
+        function showApologyAndRedirect() {
+            // 1. Apology dikhao
+            document.getElementById('apologyText').style.display = 'block';
+            
+            // 2. Button ko disable aur text change karo
+            let button = document.getElementById('clickButton');
+            button.innerText = 'Redirecting...';
+            button.disabled = true;
+
+            // 3. 3 seconds (3000 milliseconds) ke baad redirect karo
+            setTimeout(function() {
+                // 'redirect.html' same folder mein hona chahiye
+                window.location.href = 'redirect.html'; 
+            }, 3000); 
+        }
+    </script>
+</body>
+</html>
